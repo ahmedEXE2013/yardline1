@@ -122,7 +122,7 @@ export const WEAPON_SPECS = Object.freeze({
   glock18: {
     requestedId: 'glock',
     id: 'glock18',
-    displayName: 'Glock 18 Auto',
+    displayName: 'Glock 18 Semi',
     aliases: ['glock', 'g18'],
     category: 'hg',
     builderFile: './weapon-models/hg.js',

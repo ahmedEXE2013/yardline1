@@ -62,14 +62,23 @@ export function createYardlineSystems(deps = {}) {
         remotePlayer.reloading = true;
         remotePlayer.reloadStage = 'MAG_OUT';
         if (wid) remotePlayer.weaponId = wid;
-        if (d < 22) soundManager.playWeaponSound(wid || 'ak47', 'mag_out', { vol: Math.max(0.08, 0.45 - d / 35), pan });
+        if (d < 22) {
+          const eid = `remote:${remotePlayer.id || 'rp'}`;
+          const res = soundManager.playWeaponSound(wid || 'ak47', 'reload', { vol: Math.max(0.08, 0.45 - d / 35), pan, emitterId: eid, isLocal: false });
+          if (res !== 'buffer') {
+            soundManager.playWeaponSound(wid || 'ak47', 'mag_out', { vol: Math.max(0.08, 0.45 - d / 35), pan, emitterId: eid, isLocal: false });
+          }
+        }
       } else if (msg.type === 'reload_cancel') {
         remotePlayer.reloading = false;
         remotePlayer.reloadStage = 'IDLE';
+        soundManager.stopWeaponReload(wid || remotePlayer.weaponId || 'ak47', `remote:${remotePlayer.id || 'rp'}`);
       } else if (msg.type === 'reload_complete') {
         remotePlayer.reloading = false;
         remotePlayer.reloadStage = 'IDLE';
-        if (d < 20) soundManager.playWeaponSound(wid || 'ak47', 'mag_in', { vol: Math.max(0.08, 0.4 - d / 35), pan });
+        if (d < 20 && !soundManager.hasReloadBuffer(wid || remotePlayer.weaponId || 'ak47')) {
+          soundManager.playWeaponSound(wid || 'ak47', 'mag_in', { vol: Math.max(0.08, 0.4 - d / 35), pan, emitterId: `remote:${remotePlayer.id || 'rp'}`, isLocal: false });
+        }
       }
     },
   };

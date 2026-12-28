@@ -20,6 +20,9 @@ import {
 import {
   getWeaponPalette,
   setTextureResolution,
+  setTextureTier,
+  getTextureTier,
+  TEXTURE_TIERS,
   setMaxAnisotropy,
   WEAPON_PALETTES,
 } from './weapon-models/textures/weapon-textures.js';
@@ -34,6 +37,9 @@ export {
   getWeaponTextureCacheStats,
   getWeaponPalette,
   setTextureResolution,
+  setTextureTier,
+  getTextureTier,
+  TEXTURE_TIERS,
   setMaxAnisotropy,
   WEAPON_PALETTES,
 };

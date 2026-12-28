@@ -2,27 +2,27 @@
 // Standalone ES module. Every ID maps 1-to-1 to WEAPON_BUILDERS[id] in ./weapon-models.js.
 
 export const SOUND_EXT = {
-  "default": "ogg",
+  "default": "wav",
   "priority": [
-    "ogg",
     "wav",
+    "ogg",
     "mp3"
   ],
   "fallback": [
-    "wav",
+    "ogg",
     "mp3"
   ],
   "categories": {
-    "ar": "ogg",
-    "smg": "ogg",
-    "sg": "ogg",
-    "lmg": "ogg",
-    "sr": "ogg",
-    "dmr": "ogg",
-    "hg": "ogg",
-    "ln": "ogg",
-    "melee": "ogg",
-    "foley": "ogg"
+    "ar": "wav",
+    "smg": "wav",
+    "sg": "wav",
+    "lmg": "wav",
+    "sr": "wav",
+    "dmr": "wav",
+    "hg": "wav",
+    "ln": "wav",
+    "melee": "wav",
+    "foley": "wav"
   }
 };
 
@@ -186,13 +186,13 @@ export const WEAPON_CATALOG = {
   "taq_v": {"id":"taq_v","name":"TAQ-V","category":"dmr","fireMode":"auto","magSize":20,"reserveAmmo":100,"damage":48,"rpm":560,"adsFov":43,"recoil":{"pitch":0.026,"yaw":0.013,"kick":1.04,"bloom":0.0064,"reset":10},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.44,"MAG_SWAP":0.36,"MAG_IN":0.46,"BOLT_PULL":0.34,"BOLT_RELEASE":0.22},"soundKeys":{"fire":"dmr/taq_v_fire","fire_suppressed":"dmr/taq_v_fire_suppressed","dry":"dmr/taq_v_dry","mag_out":"dmr/taq_v_mag_out","mag_in":"dmr/taq_v_mag_in","bolt_pull":"dmr/taq_v_bolt_pull","bolt_release":"dmr/taq_v_bolt_release","equip":"dmr/taq_v_equip","inspect":"dmr/taq_v_inspect"},"modelAsset":"./models/dmr/taq_v.glb","slot":0,"cost":3350,"pellets":1,"spread":0.019,"range":132,"suppressed":false,"speedMult":0.93},
   // --- Pistols (hg) ---
   "m1911": {"id":"m1911","name":"1911","category":"hg","fireMode":"semi","magSize":8,"reserveAmmo":48,"damage":36,"rpm":390,"adsFov":60,"recoil":{"pitch":0.024,"yaw":0.008,"kick":0.8,"bloom":0.005,"reset":14},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.28,"MAG_SWAP":0.26,"MAG_IN":0.34,"BOLT_PULL":0.22,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/m1911_fire","fire_suppressed":"hg/m1911_fire_suppressed","dry":"hg/m1911_dry","mag_out":"hg/m1911_mag_out","mag_in":"hg/m1911_mag_in","bolt_pull":"hg/m1911_bolt_pull","bolt_release":"hg/m1911_bolt_release","equip":"hg/m1911_equip","inspect":"hg/m1911_inspect"},"modelAsset":"./models/hg/m1911.glb","slot":1,"cost":300,"pellets":1,"spread":0.022,"range":52,"suppressed":false,"speedMult":1.08},
-  "usp45": {"id":"usp45","name":"USP .45","category":"hg","fireMode":"semi","magSize":12,"reserveAmmo":48,"damage":32,"rpm":400,"adsFov":60,"recoil":{"pitch":0.02,"yaw":0.007,"kick":0.68,"bloom":0.0044,"reset":15},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.28,"MAG_SWAP":0.24,"MAG_IN":0.32,"BOLT_PULL":0.22,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/usp45_fire","fire_suppressed":"hg/usp45_fire_suppressed","dry":"hg/usp45_dry","mag_out":"hg/usp45_mag_out","mag_in":"hg/usp45_mag_in","bolt_pull":"hg/usp45_bolt_pull","bolt_release":"hg/usp45_bolt_release","equip":"hg/usp45_equip","inspect":"hg/usp45_inspect"},"modelAsset":"./models/hg/usp45.glb","textureProfile":"matte_anodized","palette":{"metal":"#282d35","polymer":"#1d2024","stock":"#282b30","accent":"#626c78","finish":"matte_anodized"},"texture":null,"bumpMap":null,"slot":1,"cost":200,"pellets":1,"spread":0.018,"range":55,"suppressed":true,"speedMult":1.08},
-  "desert_eagle": {"id":"desert_eagle","name":"Desert Eagle .50","category":"hg","fireMode":"semi","magSize":7,"reserveAmmo":35,"damage":64,"rpm":240,"adsFov":58,"recoil":{"pitch":0.048,"yaw":0.016,"kick":1.75,"bloom":0.011,"reset":10},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.36,"MAG_SWAP":0.32,"MAG_IN":0.4,"BOLT_PULL":0.28,"BOLT_RELEASE":0.2},"soundKeys":{"fire":"hg/desert_eagle_fire","fire_suppressed":"hg/desert_eagle_fire_suppressed","dry":"hg/desert_eagle_dry","mag_out":"hg/desert_eagle_mag_out","mag_in":"hg/desert_eagle_mag_in","bolt_pull":"hg/desert_eagle_bolt_pull","bolt_release":"hg/desert_eagle_bolt_release","equip":"hg/desert_eagle_equip","inspect":"hg/desert_eagle_inspect"},"modelAsset":"./models/hg/desert_eagle.glb","textureProfile":"chrome_brushed","palette":{"metal":"#a4abb5","polymer":"#1b1d20","stock":"#4e2e1a","accent":"#d8dee6","finish":"chrome_brushed"},"texture":null,"bumpMap":null,"slot":1,"cost":700,"pellets":1,"spread":0.024,"range":68,"suppressed":false,"speedMult":1.04},
+  "usp45": {"id":"usp45","name":"USP .45","category":"hg","fireMode":"semi","magSize":12,"reserveAmmo":48,"damage":32,"rpm":400,"adsFov":64,"recoil":{"pitch":0.02,"yaw":0.007,"kick":0.68,"bloom":0.0044,"reset":15},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.28,"MAG_SWAP":0.24,"MAG_IN":0.32,"BOLT_PULL":0.22,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/usp45_fire","fire_suppressed":"hg/usp45_fire_suppressed","dry":"hg/usp45_dry","mag_out":"hg/usp45_mag_out","mag_in":"hg/usp45_mag_in","bolt_pull":"hg/usp45_bolt_pull","bolt_release":"hg/usp45_bolt_release","equip":"hg/usp45_equip","inspect":"hg/usp45_inspect"},"modelAsset":"./models/hg/usp45.glb","textureProfile":"matte_anodized","palette":{"metal":"#282d35","polymer":"#1d2024","stock":"#282b30","accent":"#626c78","finish":"matte_anodized"},"texture":null,"bumpMap":null,"slot":1,"cost":200,"pellets":1,"spread":0.018,"range":55,"suppressed":true,"speedMult":1.08},
+  "desert_eagle": {"id":"desert_eagle","name":"Desert Eagle .50","category":"hg","fireMode":"semi","magSize":7,"reserveAmmo":35,"damage":64,"rpm":240,"adsFov":64,"recoil":{"pitch":0.048,"yaw":0.016,"kick":1.75,"bloom":0.011,"reset":10},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.36,"MAG_SWAP":0.32,"MAG_IN":0.4,"BOLT_PULL":0.28,"BOLT_RELEASE":0.2},"soundKeys":{"fire":"hg/desert_eagle_fire","fire_suppressed":"hg/desert_eagle_fire_suppressed","dry":"hg/desert_eagle_dry","mag_out":"hg/desert_eagle_mag_out","mag_in":"hg/desert_eagle_mag_in","bolt_pull":"hg/desert_eagle_bolt_pull","bolt_release":"hg/desert_eagle_bolt_release","equip":"hg/desert_eagle_equip","inspect":"hg/desert_eagle_inspect"},"modelAsset":"./models/hg/desert_eagle.glb","textureProfile":"chrome_brushed","palette":{"metal":"#a4abb5","polymer":"#1b1d20","stock":"#4e2e1a","accent":"#d8dee6","finish":"chrome_brushed"},"texture":null,"bumpMap":null,"slot":1,"cost":700,"pellets":1,"spread":0.024,"range":68,"suppressed":false,"speedMult":1.04},
   "m9": {"id":"m9","name":"M9 Beretta","category":"hg","fireMode":"semi","magSize":15,"reserveAmmo":60,"damage":28,"rpm":440,"adsFov":60,"recoil":{"pitch":0.018,"yaw":0.007,"kick":0.6,"bloom":0.0042,"reset":15},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.28,"MAG_SWAP":0.24,"MAG_IN":0.32,"BOLT_PULL":0.22,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/m9_fire","fire_suppressed":"hg/m9_fire_suppressed","dry":"hg/m9_dry","mag_out":"hg/m9_mag_out","mag_in":"hg/m9_mag_in","bolt_pull":"hg/m9_bolt_pull","bolt_release":"hg/m9_bolt_release","equip":"hg/m9_equip","inspect":"hg/m9_inspect"},"modelAsset":"./models/hg/m9.glb","slot":1,"cost":350,"pellets":1,"spread":0.02,"range":52,"suppressed":false,"speedMult":1.08},
-  "glock18": {"id":"glock18","name":"Glock 18 Auto","category":"hg","fireMode":"auto","magSize":20,"reserveAmmo":80,"damage":21,"rpm":1050,"adsFov":60,"recoil":{"pitch":0.02,"yaw":0.014,"kick":0.58,"bloom":0.0068,"reset":13},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.3,"MAG_SWAP":0.28,"MAG_IN":0.34,"BOLT_PULL":0.24,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/glock18_fire","fire_suppressed":"hg/glock18_fire_suppressed","dry":"hg/glock18_dry","mag_out":"hg/glock18_mag_out","mag_in":"hg/glock18_mag_in","bolt_pull":"hg/glock18_bolt_pull","bolt_release":"hg/glock18_bolt_release","equip":"hg/glock18_equip","inspect":"hg/glock18_inspect"},"modelAsset":"./models/hg/glock18.glb","slot":1,"cost":650,"pellets":1,"spread":0.04,"range":42,"suppressed":false,"speedMult":1.07},
+  "glock18": {"id":"glock18","name":"Glock 18 Semi","category":"hg","fireMode":"semi","magSize":20,"reserveAmmo":80,"damage":25,"rpm":460,"adsFov":60,"recoil":{"pitch":0.017,"yaw":0.008,"kick":0.5,"bloom":0.0042,"reset":16},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.3,"MAG_SWAP":0.28,"MAG_IN":0.34,"BOLT_PULL":0.24,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/glock18_fire","fire_suppressed":"hg/glock18_fire_suppressed","dry":"hg/glock18_dry","mag_out":"hg/glock18_mag_out","mag_in":"hg/glock18_mag_in","bolt_pull":"hg/glock18_bolt_pull","bolt_release":"hg/glock18_bolt_release","equip":"hg/glock18_equip","inspect":"hg/glock18_inspect"},"modelAsset":"./models/hg/glock18.glb","slot":1,"cost":650,"pellets":1,"spread":0.022,"range":50,"suppressed":false,"speedMult":1.07},
   "python_357": {"id":"python_357","name":"Python .357","category":"hg","fireMode":"semi","magSize":6,"reserveAmmo":36,"damage":60,"rpm":220,"adsFov":58,"recoil":{"pitch":0.044,"yaw":0.014,"kick":1.65,"bloom":0.01,"reset":10},"reloadType":"break_action","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.36,"MAG_SWAP":0.38,"MAG_IN":0.44,"BOLT_PULL":0.2,"BOLT_RELEASE":0.2},"soundKeys":{"fire":"hg/python_357_fire","fire_suppressed":"hg/python_357_fire_suppressed","dry":"hg/python_357_dry","mag_out":"hg/python_357_mag_out","mag_in":"hg/python_357_mag_in","bolt_pull":"hg/python_357_bolt_pull","bolt_release":"hg/python_357_bolt_release","equip":"hg/python_357_equip","inspect":"hg/python_357_inspect"},"modelAsset":"./models/hg/python_357.glb","slot":1,"cost":750,"pellets":1,"spread":0.022,"range":64,"suppressed":false,"speedMult":1.05},
   "cz75": {"id":"cz75","name":"CZ75","category":"hg","fireMode":"semi","magSize":12,"reserveAmmo":60,"damage":30,"rpm":460,"adsFov":60,"recoil":{"pitch":0.018,"yaw":0.008,"kick":0.62,"bloom":0.0044,"reset":15},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.28,"MAG_SWAP":0.25,"MAG_IN":0.32,"BOLT_PULL":0.22,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/cz75_fire","fire_suppressed":"hg/cz75_fire_suppressed","dry":"hg/cz75_dry","mag_out":"hg/cz75_mag_out","mag_in":"hg/cz75_mag_in","bolt_pull":"hg/cz75_bolt_pull","bolt_release":"hg/cz75_bolt_release","equip":"hg/cz75_equip","inspect":"hg/cz75_inspect"},"modelAsset":"./models/hg/cz75.glb","slot":1,"cost":450,"pellets":1,"spread":0.021,"range":52,"suppressed":false,"speedMult":1.08},
-  "five_seven": {"id":"five_seven","name":"Five-seveN","category":"hg","fireMode":"semi","magSize":20,"reserveAmmo":80,"damage":27,"rpm":480,"adsFov":59,"recoil":{"pitch":0.016,"yaw":0.006,"kick":0.56,"bloom":0.0038,"reset":16},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.3,"MAG_SWAP":0.26,"MAG_IN":0.34,"BOLT_PULL":0.22,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/five_seven_fire","fire_suppressed":"hg/five_seven_fire_suppressed","dry":"hg/five_seven_dry","mag_out":"hg/five_seven_mag_out","mag_in":"hg/five_seven_mag_in","bolt_pull":"hg/five_seven_bolt_pull","bolt_release":"hg/five_seven_bolt_release","equip":"hg/five_seven_equip","inspect":"hg/five_seven_inspect"},"modelAsset":"./models/hg/five_seven.glb","slot":1,"cost":500,"pellets":1,"spread":0.017,"range":64,"suppressed":false,"speedMult":1.08},
+  "five_seven": {"id":"five_seven","name":"Five-seveN","category":"hg","fireMode":"semi","magSize":20,"reserveAmmo":80,"damage":27,"rpm":480,"adsFov":56,"recoil":{"pitch":0.016,"yaw":0.006,"kick":0.56,"bloom":0.0038,"reset":16},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.3,"MAG_SWAP":0.26,"MAG_IN":0.34,"BOLT_PULL":0.22,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/five_seven_fire","fire_suppressed":"hg/five_seven_fire_suppressed","dry":"hg/five_seven_dry","mag_out":"hg/five_seven_mag_out","mag_in":"hg/five_seven_mag_in","bolt_pull":"hg/five_seven_bolt_pull","bolt_release":"hg/five_seven_bolt_release","equip":"hg/five_seven_equip","inspect":"hg/five_seven_inspect"},"modelAsset":"./models/hg/five_seven.glb","slot":1,"cost":500,"pellets":1,"spread":0.017,"range":64,"suppressed":false,"speedMult":1.08},
   "kap40": {"id":"kap40","name":"KAP-40","category":"hg","fireMode":"auto","magSize":15,"reserveAmmo":75,"damage":26,"rpm":920,"adsFov":60,"recoil":{"pitch":0.019,"yaw":0.012,"kick":0.56,"bloom":0.0058,"reset":14},"reloadType":"magazine","alwaysChamber":false,"reloadStages":{"MAG_OUT":0.3,"MAG_SWAP":0.26,"MAG_IN":0.34,"BOLT_PULL":0.24,"BOLT_RELEASE":0.16},"soundKeys":{"fire":"hg/kap40_fire","fire_suppressed":"hg/kap40_fire_suppressed","dry":"hg/kap40_dry","mag_out":"hg/kap40_mag_out","mag_in":"hg/kap40_mag_in","bolt_pull":"hg/kap40_bolt_pull","bolt_release":"hg/kap40_bolt_release","equip":"hg/kap40_equip","inspect":"hg/kap40_inspect"},"modelAsset":"./models/hg/kap40.glb","slot":1,"cost":600,"pellets":1,"spread":0.036,"range":44,"suppressed":false,"speedMult":1.07},
   // --- Launchers & Specials (ln) ---
   "rpg7": {"id":"rpg7","name":"RPG-7","category":"ln","fireMode":"single","magSize":1,"reserveAmmo":4,"damage":150,"rpm":30,"adsFov":58,"recoil":{"pitch":0.085,"yaw":0.025,"kick":3.4,"bloom":0.022,"reset":5},"reloadType":"magazine","alwaysChamber":true,"reloadStages":{"MAG_OUT":0.62,"MAG_SWAP":0.72,"MAG_IN":0.78,"BOLT_PULL":0.44,"BOLT_RELEASE":0.32},"soundKeys":{"fire":"ln/rpg7_fire","fire_suppressed":"ln/rpg7_fire_suppressed","dry":"ln/rpg7_dry","mag_out":"ln/rpg7_mag_out","mag_in":"ln/rpg7_mag_in","bolt_pull":"ln/rpg7_bolt_pull","bolt_release":"ln/rpg7_bolt_release","equip":"ln/rpg7_equip","inspect":"ln/rpg7_inspect"},"modelAsset":"./models/ln/rpg7.glb","slot":1,"cost":2800,"pellets":1,"spread":0.045,"range":130,"suppressed":false,"speedMult":0.8},
@@ -285,7 +285,7 @@ export const WEAPON_DESCRIPTIONS = Object.freeze({
   aug_a3: 'Balanced bullpup carbine (AUG) featuring an integrated hollow-channel optic, translucent waffle mag, and steady recoil.',
   tar21: 'Compact bullpup 5.56 rifle (TAR-21) with open-frame MARS reflex sight, crisp handling, and fast CQB transitions.',
   five_seven: 'Lightweight Belgian polymer sidearm (Five-seveN) firing flat-shooting 5.7x28mm rounds from a 20-round translucent mag.',
-  glock18: 'Selective-fire automatic machine pistol (Glock-10 / G18) with tritium 3-dot sights, laser pod, and rapid CQB output.',
+  glock18: 'Crisp semi-automatic 9mm pistol (Glock-10 / G18) with tritium 3-dot sights, laser pod, 20-round mag, and rapid recoil recovery.',
   p90: 'High-capacity 50-round PDW with a top-mounted horizontal translucent magazine, low recoil, and dual-post ring sight.',
   uzi: 'Stamped-steel open-bolt SMG (Mini-Uzi) delivering rapid CQB spray with a compact in-grip 32-round stick magazine.',
 });
@@ -317,11 +317,35 @@ export function getWeaponsByCategory(categoryId, approvedOnly = false) {
   return pool.filter((w) => w.category === categoryId);
 }
 
+const CANONICAL_SOUND_BASENAMES = Object.freeze({
+  m4a1: "m4a1",
+  ak47: "ak47",
+  famas: "famas",
+  m249: "negev",
+  usp45: "usp-s",
+  desert_eagle: "deagle",
+  mp5: "mp5",
+  mac10: "mac-10",
+  scar_h: "scare-h",
+  aug_a3: "aug",
+  tar21: "tar",
+  five_seven: "fiveseven",
+  glock18: "glock-10",
+  p90: "p90",
+  uzi: "mini-uzi",
+});
+
 export function resolveWeaponSoundPath(weaponOrId, eventKey, ext = SOUND_EXT.default) {
   const w = typeof weaponOrId === "string" ? getWeaponById(weaponOrId) : weaponOrId;
-  if (!w) return "./sounds/foley/gear_clink." + ext;
-  const key = w.soundKeys?.[eventKey] || (w.category + "/" + w.id + "_" + eventKey);
-  return "./sounds/" + key + "." + ext;
+  if (!w) return "./sounds/gear_clink." + ext;
+  const baseName = CANONICAL_SOUND_BASENAMES[w.id] || w.id;
+  if (eventKey === "fire" || eventKey === "fire_suppressed" || !eventKey) {
+    return "./sounds/" + baseName + "." + ext;
+  }
+  if (eventKey === "reload") {
+    return "./sounds/" + baseName + "_reload." + ext;
+  }
+  return "./sounds/" + baseName + "_" + eventKey + "." + ext;
 }
 
 export function resolveFoleySoundPath(foleyKey, ext = SOUND_EXT.default) {

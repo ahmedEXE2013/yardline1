@@ -21,12 +21,49 @@ export const RELOAD_STAGE_LABELS = Object.freeze({
 
 // Explicit per-weapon reload kinematics (tilt angle, mag travel axes, bolt/slide stroke, swap hide window, hand reach bias)
 export const RELOAD_SPECS = Object.freeze({
-  tar21:      { magAxis: [0, -0.19, 0.028], magRotX: 0.14, boltAxis: [0, 0, 0.068], tiltRot: [0.09, -0.06, 0.28], tiltPos: [0.014, -0.018, 0.010], hideDuringSwap: true,  hook: 'boltMesh', magHandBias: [-0.010, -0.028, 0.012], boltHandBias: [-0.014, 0.004, 0.008] },
-  scar_h:     { magAxis: [0, -0.20, 0.0],   magRotX: 0.08, boltAxis: [0, 0, 0.078], tiltRot: [0.09, -0.06, 0.29], tiltPos: [0.014, -0.020, 0.010], hideDuringSwap: true,  hook: 'boltMesh', magHandBias: [-0.008, -0.030, 0.008], boltHandBias: [-0.016, 0.006, 0.006] },
+  tar21: {
+    magAxis: [0.018, -0.25, 0.058],
+    magRotX: 0.42,
+    magRotZ: -0.26,
+    magInsertX: -0.044,
+    magOvershootY: 0.018,
+    magSwapDipY: -0.105,
+    boltAxis: [0, 0, 0.084],
+    tiltRot: [0.16, -0.11, 0.40],
+    tiltPos: [0.026, -0.026, 0.022],
+    boltCantRoll: -0.26,
+    camKickSlam: -0.022,
+    camKickBolt: 0.018,
+    hideDuringSwap: true,
+    useGravityArc: true,
+    portVibration: true,
+    hook: 'boltMesh',
+    magHandBias: [-0.012, -0.036, 0.016],
+    boltHandBias: [-0.018, 0.004, 0.008],
+  },
+  scar_h:     {
+    magAxis: [0.016, -0.26, 0.032],
+    magRotX: 0.28,
+    magRotZ: -0.18,
+    magInsertX: -0.052,
+    magOvershootY: 0.014,
+    magSwapDipY: -0.11,
+    boltAxis: [0, 0, 0.088],
+    tiltRot: [0.12, -0.09, 0.34],
+    tiltPos: [0.022, -0.024, 0.018],
+    boltCantRoll: -0.22,
+    camKickSlam: -0.018,
+    camKickBolt: 0.014,
+    hideDuringSwap: true,
+    useGravityArc: true,
+    hook: 'boltMesh',
+    magHandBias: [-0.010, -0.034, 0.006],
+    boltHandBias: [-0.018, 0.004, 0.008],
+  },
   aug_a3:     { magAxis: [0, -0.19, 0.032], magRotX: 0.16, boltAxis: [0, 0, 0.065], tiltRot: [0.10, -0.06, 0.30], tiltPos: [0.015, -0.018, 0.012], hideDuringSwap: true,  hook: 'boltMesh', magHandBias: [-0.010, -0.028, 0.014], boltHandBias: [-0.016, 0.006, 0.008] },
   m4a1:       { magAxis: [0, -0.20, 0.010], magRotX: 0.06, boltAxis: [0, 0, 0.066], tiltRot: [0.08, -0.04, 0.25], tiltPos: [0.012, -0.016, 0.008], hideDuringSwap: true,  hook: 'boltMesh', magHandBias: [-0.008, -0.028, 0.008], boltHandBias: [-0.012, 0.006, 0.010] },
   famas:      { magAxis: [0, -0.19, 0.030], magRotX: 0.14, boltAxis: [0, 0, 0.066], tiltRot: [0.10, -0.06, 0.30], tiltPos: [0.015, -0.018, 0.012], hideDuringSwap: true,  hook: 'boltMesh', magHandBias: [-0.010, -0.026, 0.012], boltHandBias: [-0.012, 0.008, 0.008] },
-  mp5:        { magAxis: [0, -0.18, -0.02], magRotX: 0.18, boltAxis: [0, 0, 0.065], tiltRot: [0.08, -0.05, 0.28], tiltPos: [0.012, -0.018, 0.006], hideDuringSwap: true,  hook: 'boltMesh', magHandBias: [-0.008, -0.024, 0.006], boltHandBias: [-0.016, 0.010, 0.006] },
+  mp5:        { magAxis: [0, -0.18, -0.02], magRotX: 0.18, boltAxis: [0, 0, 0.065], tiltRot: [0.08, -0.05, 0.28], tiltPos: [0.012, -0.018, 0.006], hideDuringSwap: true,  hook: 'boltMesh', usesForegrip: true, magHandBias: [-0.008, -0.024, 0.006], boltHandBias: [-0.016, 0.010, 0.006] },
   mp5k:       { magAxis: [0, -0.17, -0.02], magRotX: 0.16, boltAxis: [0, 0, 0.060], tiltRot: [0.08, -0.05, 0.27], tiltPos: [0.012, -0.016, 0.006], hideDuringSwap: true,  hook: 'boltMesh', magHandBias: [-0.008, -0.024, 0.006], boltHandBias: [-0.016, 0.010, 0.006] },
   mac10:      { magAxis: [0, -0.20, 0.042], magRotX: 0.05, boltAxis: [0, 0, 0.062], tiltRot: [0.09, -0.04, 0.26], tiltPos: [0.012, -0.016, 0.008], hideDuringSwap: true,  hook: 'boltMesh', magHandBias: [-0.006, -0.022, 0.010], boltHandBias: [-0.008, 0.012, 0.006] },
   p90:        { magAxis: [0, 0.145, 0.085], magRotX: 0.24, boltAxis: [0, 0, 0.055], tiltRot: [-0.08, -0.08, 0.34], tiltPos: [0.016, -0.024, 0.016], hideDuringSwap: true, hook: 'boltMesh', topMount: true, magHandBias: [-0.014, 0.016, 0.014], boltHandBias: [-0.018, 0.004, 0.008] },
@@ -65,6 +102,11 @@ const RELOAD_ID_ALIASES = Object.freeze({
   'scarre-h': 'scar_h',
   scarre_h: 'scar_h',
   scarh: 'scar_h',
+  tar: 'tar21',
+  'tar-21': 'tar21',
+  tar_21: 'tar21',
+  tavor: 'tar21',
+  ar_tar: 'tar21',
 });
 
 function _lookupReloadSpec(rawId) {
@@ -162,10 +204,11 @@ export class ReloadController {
     this.activeVm = null;
     this.activeArmCtx = null;
     this.committed = false;
+    this._usingReloadBuffer = false;
 
     this.inspectTime = 0;
     this.inspectDur = 1.45;
-    this._sp = { px: 0, py: 0, pz: 0, rx: 0, ry: 0, rz: 0, tilt: 0 };
+    this._sp = { px: 0, py: 0, pz: 0, rx: 0, ry: 0, rz: 0, tilt: 0, camP: 0, camR: 0 };
 
     // Scratch vectors (zero per-frame GC allocations)
     this._palmOff = { x: 0, y: 0, z: 0 };
@@ -231,13 +274,22 @@ export class ReloadController {
     this.committed = false;
     this.inspectTime = 0;
 
-    if (chOnly) {
-      this.sound?.playWeaponSound?.(weapon, 'bolt_pull', { vol: 0.9 });
-    } else if (this.stage === 'TILT_OUT') {
-      // Soft movement foley on tilt; mag_out click fires cleanly on MAG_OUT entry
-      this.sound?.playWeaponSound?.(weapon, 'equip', { vol: 0.28 });
-    } else {
-      this.sound?.playWeaponSound?.(weapon, 'mag_out', { vol: 0.9 });
+    // Stop any previous reload voice before starting a new one (1 voice per weapon reload)
+    this.sound?.stopWeaponReload?.(weapon, 'local');
+    const rlRes = !chOnly
+      ? this.sound?.playWeaponSound?.(weapon, 'reload', { vol: 0.92, emitterId: 'local', isLocal: true })
+      : 'skip';
+    this._usingReloadBuffer = rlRes === 'buffer';
+
+    if (!this._usingReloadBuffer) {
+      if (chOnly) {
+        this.sound?.playWeaponSound?.(weapon, 'bolt_pull', { vol: 0.9, emitterId: 'local', isLocal: true });
+      } else if (this.stage === 'TILT_OUT') {
+        // Soft movement foley on tilt; mag_out click fires cleanly on MAG_OUT entry
+        this.sound?.playWeaponSound?.(weapon, 'equip', { vol: 0.28, emitterId: 'local', isLocal: true });
+      } else {
+        this.sound?.playWeaponSound?.(weapon, 'mag_out', { vol: 0.9, emitterId: 'local', isLocal: true });
+      }
     }
     this.onNetEvent?.('reload_start', { weapon_id: weapon.id, weaponId: weapon.id, empty });
     this.onHudSync?.(this, slotObj);
@@ -265,8 +317,10 @@ export class ReloadController {
     this.slot = null;
     this.weapon = null;
     this.committed = false;
+    this._usingReloadBuffer = false;
     this._resetPose();
     if (w) {
+      this.sound?.stopWeaponReload?.(w, 'local');
       this.onNetEvent?.('reload_cancel', { weapon_id: w.id, weaponId: w.id, reason });
     }
     this.onHudSync?.(this, s);
@@ -280,6 +334,8 @@ export class ReloadController {
     this._sp.ry = 0;
     this._sp.rz = 0;
     this._sp.tilt = 0;
+    this._sp.camP = 0;
+    this._sp.camR = 0;
   }
 
   _commit() {
@@ -330,7 +386,7 @@ export class ReloadController {
     }
 
     const wid = this.weapon?.id || '';
-    const spec = Object.hasOwn(RELOAD_SPECS, wid) ? RELOAD_SPECS[wid] : DEFAULT_RELOAD_SPEC;
+    const spec = _lookupReloadSpec(wid);
     const tRot = spec.tiltRot || DEFAULT_RELOAD_SPEC.tiltRot;
     const tPos = spec.tiltPos || DEFAULT_RELOAD_SPEC.tiltPos;
 
@@ -350,6 +406,7 @@ export class ReloadController {
         this.stageIdx = 0;
         this.slot = null;
         this.weapon = null;
+        this._usingReloadBuffer = false;
         this._resetPose();
         if (vmDone) this.resetRigNodes(vmDone);
         if (armDone) this.resetHands(armDone);
@@ -362,10 +419,12 @@ export class ReloadController {
       const next = this.stages[this.stageIdx];
       this.stage = next.name;
       this.stageDur = next.dur;
-      if (next.name === 'MAG_OUT') this.sound?.playWeaponSound?.(this.weapon, 'mag_out', { vol: 0.92 });
-      else if (next.name === 'MAG_IN') this.sound?.playWeaponSound?.(this.weapon, 'mag_in', { vol: 0.95 });
-      else if (next.name === 'BOLT_PULL') this.sound?.playWeaponSound?.(this.weapon, 'bolt_pull', { vol: 0.9 });
-      else if (next.name === 'BOLT_RELEASE') this.sound?.playWeaponSound?.(this.weapon, 'bolt_release', { vol: 0.95 });
+      if (!this._usingReloadBuffer) {
+        if (next.name === 'MAG_OUT') this.sound?.playWeaponSound?.(this.weapon, 'mag_out', { vol: 0.92, emitterId: 'local', isLocal: true });
+        else if (next.name === 'MAG_IN') this.sound?.playWeaponSound?.(this.weapon, 'mag_in', { vol: 0.95, emitterId: 'local', isLocal: true });
+        else if (next.name === 'BOLT_PULL') this.sound?.playWeaponSound?.(this.weapon, 'bolt_pull', { vol: 0.9, emitterId: 'local', isLocal: true });
+        else if (next.name === 'BOLT_RELEASE') this.sound?.playWeaponSound?.(this.weapon, 'bolt_release', { vol: 0.95, emitterId: 'local', isLocal: true });
+      }
       this.onHudSync?.(this, slotObj);
     }
 
@@ -374,7 +433,10 @@ export class ReloadController {
     const ep = _easeInOutCubic(rawP);
     const eOut = _easeOutCubic(rawP);
     const bell = Math.sin(rawP * Math.PI);
-    sp.px = 0; sp.py = 0; sp.pz = 0; sp.rx = 0; sp.ry = 0; sp.rz = 0; sp.tilt = 0;
+    sp.px = 0; sp.py = 0; sp.pz = 0; sp.rx = 0; sp.ry = 0; sp.rz = 0; sp.tilt = 0; sp.camP = 0; sp.camR = 0;
+    const boltCant = spec.boltCantRoll ?? -0.18;
+    const camSlam = spec.camKickSlam ?? 0;
+    const camBolt = spec.camKickBolt ?? 0;
     if (this.stage === 'TILT_OUT') {
       sp.px = tPos[0] * ep;
       sp.py = tPos[1] * ep;
@@ -382,49 +444,60 @@ export class ReloadController {
       sp.rx = tRot[0] * ep;
       sp.ry = tRot[1] * ep;
       sp.rz = tRot[2] * ep;
-      sp.tilt = 0.22 * ep;
+      sp.tilt = 0.24 * ep;
+      if (camSlam) sp.camR = -0.008 * ep;
     } else if (this.stage === 'MAG_OUT') {
+      const dropPop = Math.sin(Math.min(1, rawP / 0.55) * Math.PI);
       sp.px = tPos[0];
-      sp.py = tPos[1] - 0.018 * bell;
+      sp.py = tPos[1] - 0.022 * bell;
       sp.pz = tPos[2];
-      sp.rx = tRot[0] + 0.05 * ep;
+      sp.rx = tRot[0] + 0.055 * ep + (spec.useGravityArc ? 0.024 * dropPop : 0);
       sp.ry = tRot[1];
-      sp.rz = tRot[2] + 0.06 * ep;
-      sp.tilt = 0.22 + 0.05 * ep;
+      sp.rz = tRot[2] + 0.065 * ep;
+      sp.tilt = 0.24 + 0.05 * ep;
+      if (camSlam) { sp.camR = -0.010; sp.camP = 0.006 * dropPop; }
     } else if (this.stage === 'MAG_SWAP') {
       sp.px = tPos[0];
-      sp.py = tPos[1] - 0.022;
+      sp.py = tPos[1] - 0.026;
       sp.pz = tPos[2];
-      sp.rx = tRot[0] + 0.06;
+      sp.rx = tRot[0] + 0.065;
       sp.ry = tRot[1];
-      sp.rz = tRot[2] + 0.08 + 0.04 * bell;
-      sp.tilt = 0.28;
+      sp.rz = tRot[2] + 0.08 + 0.045 * bell;
+      sp.tilt = 0.29;
+      if (camSlam) sp.camR = -0.010 + 0.003 * bell;
     } else if (this.stage === 'MAG_IN') {
-      const slap = rawP > 0.7 ? Math.sin(((rawP - 0.7) / 0.3) * Math.PI) : 0;
-      const keepCant = this.isEmpty ? 0.55 * ep : 1 - ep;
+      const slap = rawP > 0.68 ? Math.sin(((rawP - 0.68) / 0.32) * Math.PI) : 0;
       const w = this.isEmpty ? (1 - 0.45 * ep) : (1 - ep);
       sp.px = tPos[0] * w;
-      sp.py = tPos[1] * w + 0.022 * slap;
+      sp.py = tPos[1] * w + (spec.magOvershootY ? 0.032 : 0.022) * slap;
       sp.pz = tPos[2] * w;
-      sp.rx = tRot[0] * w + 0.05 * slap;
+      sp.rx = tRot[0] * w + (spec.magOvershootY ? 0.075 : 0.05) * slap;
       sp.ry = tRot[1] * w;
-      sp.rz = (tRot[2] + 0.06) * w - 0.04 * slap + 0.04 * keepCant * 0;
+      sp.rz = (tRot[2] + 0.06) * w - 0.045 * slap;
       sp.tilt = 0.24 * w;
+      if (camSlam) { sp.camP = camSlam * slap; sp.camR = -0.010 * w + 0.008 * slap; }
     } else if (this.stage === 'BOLT_PULL') {
       const reach = _easeInOutCubic(rawP);
-      sp.px = tPos[0] * 0.4 * (1 - reach) - 0.01 * bell;
-      sp.py = tPos[1] * 0.35 + 0.012 * bell;
-      sp.pz = 0.036 * eOut;
-      sp.rx = 0.06 * bell;
-      sp.ry = 0.05 * bell;
-      sp.rz = -0.18 * bell;
+      const rackShake = rawP > 0.35 ? Math.sin(rawP * Math.PI * 6) * 0.003 * (spec.useGravityArc ? 1 : 0) : 0;
+      sp.px = tPos[0] * 0.4 * (1 - reach) - 0.012 * bell;
+      sp.py = tPos[1] * 0.35 + 0.014 * bell + rackShake;
+      sp.pz = (spec.useGravityArc ? 0.042 : 0.036) * eOut;
+      sp.rx = 0.065 * bell;
+      sp.ry = 0.055 * bell;
+      sp.rz = boltCant * bell;
       sp.tilt = 0.16 * bell;
+      if (camBolt) { sp.camP = camBolt * 0.4 * bell; sp.camR = -0.007 * bell; }
     } else if (this.stage === 'BOLT_RELEASE') {
       const snap = 1 - ep;
-      sp.pz = -0.020 * bell + 0.012 * snap;
-      sp.rx = -0.052 * bell;
-      sp.rz = -0.06 * snap;
+      const slam = Math.sin(Math.min(1, rawP / 0.55) * Math.PI);
+      const portBuzz = spec.portVibration && rawP < 0.45 ? Math.sin(rawP * Math.PI * 14) * (1 - rawP / 0.45) * 0.0055 : 0;
+      sp.px = portBuzz * 0.7;
+      sp.py = portBuzz * 0.5;
+      sp.pz = -(spec.useGravityArc ? 0.026 : 0.020) * slam + 0.014 * snap;
+      sp.rx = -(spec.useGravityArc ? 0.068 : 0.052) * slam + portBuzz * 1.4;
+      sp.rz = (boltCant * 0.35) * snap + portBuzz * 1.8;
       sp.tilt = 0.06 * snap;
+      if (camBolt) { sp.camP = -camBolt * slam; sp.camR = 0.005 * slam; }
     }
 
     this.onHudSync?.(this, slotObj);
@@ -443,6 +516,7 @@ export class ReloadController {
       'breakBarrelMesh',
       'cylinderMesh',
       'warheadMesh',
+      'foregripMesh',
     ];
     for (const k of keys) {
       const node = rig[k];
@@ -520,10 +594,17 @@ export class ReloadController {
       const wPosY = wrist?.position?.y ?? DEFAULT_LEFT_WRIST_POS[1];
       const wPosZ = wrist?.position?.z ?? DEFAULT_LEFT_WRIST_POS[2];
 
-      // Compute idle palm center in viewmodelRoot space (for smooth seamless blend-in / blend-out)
-      this._idlePalm.x = gL[0] + wPosX + LEFT_PALM_LOCAL[0];
-      this._idlePalm.y = gL[1] + wPosY + LEFT_PALM_LOCAL[1];
-      this._idlePalm.z = gL[2] + wPosZ + LEFT_PALM_LOCAL[2];
+      // Compute idle palm center in viewmodelRoot space (prefers live foregripSocket when present, e.g., mp5_foregrip)
+      const fgp = rig.foregripSocket?.position;
+      if (fgp && !hideLeftBase) {
+        this._idlePalm.x = fgp.x;
+        this._idlePalm.y = fgp.y;
+        this._idlePalm.z = fgp.z;
+      } else {
+        this._idlePalm.x = gL[0] + wPosX + LEFT_PALM_LOCAL[0];
+        this._idlePalm.y = gL[1] + wPosY + LEFT_PALM_LOCAL[1];
+        this._idlePalm.z = gL[2] + wPosZ + LEFT_PALM_LOCAL[2];
+      }
 
       // Exact live mag contact point (uses real magSocket + magMesh displacement from restPos)
       const mb = spec.magHandBias || DEFAULT_RELOAD_SPEC.magHandBias;
@@ -685,30 +766,39 @@ export class ReloadController {
       if (this.isActive() && !this.chamberOnly) {
         const [mx, my, mz] = spec.magAxis || DEFAULT_RELOAD_SPEC.magAxis;
         const mrx = spec.magRotX ?? 0;
+        const mrz = spec.magRotZ ?? 0;
+        const insX = spec.magInsertX ?? mx;
+        const overY = spec.magOvershootY ?? 0;
         if (this.stage === 'TILT_OUT') {
-          // Slight unlatch wiggle preparing the magazine to strip free
+          // Unlatch wiggle preparing the magazine to strip free
           rig.magMesh.rotation.x += mrx * 0.14 * eOut;
-          rig.magMesh.position.y += (my < 0 ? -0.008 : 0.008) * eOut;
+          rig.magMesh.rotation.z += mrz * 0.10 * eOut;
+          rig.magMesh.position.y += (my < 0 ? -0.009 : 0.009) * eOut;
         } else if (this.stage === 'MAG_OUT') {
+          const dropT = spec.useGravityArc ? (rawP * rawP) : eIn;
           rig.magMesh.position.x += mx * eIn;
-          rig.magMesh.position.y += my * eIn;
+          rig.magMesh.position.y += my * dropT;
           rig.magMesh.position.z += mz * eIn;
-          rig.magMesh.rotation.x += mrx * eIn;
+          rig.magMesh.rotation.x += mrx * dropT;
+          rig.magMesh.rotation.z += mrz * eIn;
         } else if (this.stage === 'MAG_SWAP') {
-          rig.magMesh.position.x += mx;
-          rig.magMesh.position.y += my;
+          rig.magMesh.position.x += insX;
+          rig.magMesh.position.y += my + (spec.magSwapDipY || 0) * bell;
           rig.magMesh.position.z += mz;
-          rig.magMesh.rotation.x += mrx;
-          // Hide empty mag briefly at bottom/top of swap to prevent double-mag / camera clip
-          if (spec.hideDuringSwap && rawP > 0.15 && rawP < 0.85) {
+          rig.magMesh.rotation.x += mrx * 0.85;
+          rig.magMesh.rotation.z += mrz * 0.4;
+          // Hide spent mag briefly at bottom/top of swap to prevent double-mag / camera clip
+          if (spec.hideDuringSwap && rawP > 0.12 && rawP < 0.84) {
             rig.magMesh.visible = false;
           }
         } else if (this.stage === 'MAG_IN') {
           const rem = 1 - eOut;
-          rig.magMesh.position.x += mx * rem;
-          rig.magMesh.position.y += my * rem;
+          const seatBump = overY > 0 ? Math.sin(Math.min(1, Math.max(0, (rawP - 0.62) / 0.34)) * Math.PI) * overY : 0;
+          rig.magMesh.position.x += insX * rem;
+          rig.magMesh.position.y += my * rem + seatBump;
           rig.magMesh.position.z += mz * rem;
-          rig.magMesh.rotation.x += mrx * rem;
+          rig.magMesh.rotation.x += mrx * 0.78 * rem;
+          rig.magMesh.rotation.z += mrz * 0.35 * rem;
         }
       }
     }
@@ -821,7 +911,7 @@ export class ReloadController {
 
 export function getReloadTimeline(weapon) {
   const wid = weapon?.id || '';
-  const spec = Object.hasOwn(RELOAD_SPECS, wid) ? RELOAD_SPECS[wid] : DEFAULT_RELOAD_SPEC;
+  const spec = _lookupReloadSpec(wid);
   const rs = _resolveStageDurations(weapon);
   const tactical = ['TILT_OUT', 'MAG_OUT', 'MAG_SWAP', 'MAG_IN'].reduce((a, k) => a + (rs[k] || 0), 0);
   const empty = RELOAD_STAGE_ORDER.reduce((a, k) => a + (rs[k] || 0), 0);

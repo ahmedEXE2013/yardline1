@@ -57,10 +57,10 @@ const CATEGORY_BOT_OVERRIDES = Object.freeze({
 
 // Exact per-pistol ADS anchors & sensitivity multipliers (aimX, aimY, aimZ, sensScale)
 export const PISTOL_ADS_PROFILES = Object.freeze({
-  usp45: { aimX: 0, aimY: -0.044, aimZ: -0.44, adsFov: 60, sensScale: 0.88, eyeReliefZ: 0.02, usesOpticSocket: true },
-  desert_eagle: { aimX: 0, aimY: -0.046, aimZ: -0.5, adsFov: 58, sensScale: 0.84, eyeReliefZ: -0.04, usesOpticSocket: true },
+  usp45: { aimX: 0, aimY: -0.044, aimZ: -0.46, legacyAimY: -0.091, legacyAimZ: -0.62, adsFov: 64, sensScale: 0.88, eyeReliefZ: 0.02, usesOpticSocket: true },
+  desert_eagle: { aimX: 0, aimY: -0.046, aimZ: -0.50, legacyAimY: -0.092, legacyAimZ: -0.66, adsFov: 64, sensScale: 0.88, eyeReliefZ: -0.04, usesOpticSocket: true },
   glock18: { aimX: 0, aimY: -0.04, aimZ: -0.42, adsFov: 60, sensScale: 0.88, eyeReliefZ: 0.02, usesOpticSocket: true },
-  five_seven: { aimX: 0, aimY: -0.04, aimZ: -0.43, adsFov: 59, sensScale: 0.86, eyeReliefZ: 0.02, usesOpticSocket: true },
+  five_seven: { aimX: 0, aimY: -0.052, aimZ: -0.44, adsFov: 56, sensScale: 0.85, eyeReliefZ: 0.054, usesOpticSocket: true },
   m1911: { aimX: 0, aimY: -0.036, aimZ: -0.42, adsFov: 60, sensScale: 0.88, eyeReliefZ: 0.02, usesOpticSocket: true },
   m9: { aimX: 0, aimY: -0.036, aimZ: -0.43, adsFov: 60, sensScale: 0.88, eyeReliefZ: 0.04, usesOpticSocket: true },
   cz75: { aimX: 0, aimY: -0.036, aimZ: -0.42, adsFov: 60, sensScale: 0.88, eyeReliefZ: 0.02, usesOpticSocket: true },
@@ -475,11 +475,11 @@ export function resolveWeaponAdsOffset(weaponOrId, vmRoot, legacyAimTable = null
     }
     return {
       aimX: p.aimX,
-      aimY: p.aimY,
-      aimZ: p.aimZ,
+      aimY: vmRoot ? p.aimY : (p.legacyAimY ?? p.aimY),
+      aimZ: vmRoot ? p.aimZ : (p.legacyAimZ ?? p.aimZ),
       adsFov: p.adsFov,
       sensScale: p.sensScale,
-      source: 'pistol_profile',
+      source: vmRoot ? 'pistol_profile' : 'pistol_legacy_profile',
     };
   }
 
@@ -494,6 +494,34 @@ export function resolveWeaponAdsOffset(weaponOrId, vmRoot, legacyAimTable = null
       sensScale: 0.80,
       eyeReliefZ: op ? op.z : -0.025,
       source: 'scar_h_p90_optic',
+    };
+  }
+
+  // Dedicated TAR-21 P90-style reflex optic eye-relief alignment over bullpup top rail (fov=46)
+  if (wid === 'tar21') {
+    const op = rig?.opticSocket?.position;
+    return {
+      aimX: op ? -op.x : 0,
+      aimY: op ? -op.y : -0.088,
+      aimZ: -0.19,
+      adsFov: 46,
+      sensScale: 0.84,
+      eyeReliefZ: op ? op.z : -0.055,
+      source: 'tar21_p90_optic',
+    };
+  }
+
+  // Dedicated MP5 AUG-style hollow tubular optic eye-relief alignment over claw-mount rail (fov=44)
+  if (wid === 'mp5') {
+    const op = rig?.opticSocket?.position;
+    return {
+      aimX: op ? -op.x : 0,
+      aimY: op ? -op.y : -0.088,
+      aimZ: -0.22,
+      adsFov: 44,
+      sensScale: 0.82,
+      eyeReliefZ: op ? op.z : 0.005,
+      source: 'mp5_aug_scope',
     };
   }
 
